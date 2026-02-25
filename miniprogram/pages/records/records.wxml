@@ -1,0 +1,129 @@
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-tabs">
+      <view class="tab {{filterType === 'all' ? 'active' : ''}}" bindtap="switchFilter" data-type="all">
+        全部
+      </view>
+      <view class="tab {{filterType === 'sex' ? 'active' : ''}}" bindtap="switchFilter" data-type="sex">
+        性爱
+      </view>
+      <view class="tab {{filterType === 'masturbation' ? 'active' : ''}}" bindtap="switchFilter" data-type="masturbation">
+        自慰
+      </view>
+    </view>
+    <view class="date-filter">
+      <picker mode="date" value="{{startDate}}" end="{{endDate}}" bindchange="onStartDateChange">
+        <view class="date-picker">{{startDate}}</view>
+      </picker>
+      <text class="date-separator">至</text>
+      <picker mode="date" value="{{endDate}}" start="{{startDate}}" bindchange="onEndDateChange">
+        <view class="date-picker">{{endDate}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-section">
+    <view class="add-btn" bindtap="addRecord" data-type="sex">
+      <text class="add-icon">💕</text>
+      <text class="add-text">添加性爱记录</text>
+    </view>
+    <view class="add-btn" bindtap="addRecord" data-type="masturbation">
+      <text class="add-icon">✋</text>
+      <text class="add-text">添加自慰记录</text>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="records-section">
+    <view class="section-header">
+      <text class="section-title">记录列表</text>
+      <text class="record-count">共 {{records.length}} 条</text>
+    </view>
+
+    <!-- 表头 -->
+    <view class="table-header">
+      <view class="th th-date">日期</view>
+      <view class="th th-type">类型</view>
+      <view class="th th-record">记录</view>
+    </view>
+
+    <!-- 记录列表 -->
+    <view class="record-list" wx:if="{{records.length > 0}}">
+      <view class="record-item" wx:for="{{records}}" wx:key="id" bindtap="viewRecord" data-id="{{item.id}}" data-type="{{item.type}}">
+        <!-- 日期列 -->
+        <view class="td td-date">
+          <text class="date-text">{{item.date}}</text>
+          <text class="time-text">{{item.time}}</text>
+        </view>
+
+        <!-- 类型列 -->
+        <view class="td td-type">
+          <view class="type-tag {{item.type}}">
+            <text class="type-icon">{{item.type === 'sex' ? '💕' : '✋'}}</text>
+            <text class="type-text">{{item.type === 'sex' ? '爱爱' : '自慰'}}</text>
+          </view>
+        </view>
+
+        <!-- 记录列 -->
+        <view class="td td-record">
+          <!-- 爱爱记录详情 -->
+          <view wx:if="{{item.type === 'sex'}}" class="record-details sex-record">
+            <!-- 持续时长 -->
+            <view class="detail-item" wx:if="{{item.duration}}">
+              <text class="detail-icon">⏱️</text>
+              <text class="detail-text">{{item.duration}}分钟</text>
+            </view>
+            <!-- 质量评分 -->
+            <view class="detail-item" wx:if="{{item.score}}">
+              <text class="detail-icon">⭐</text>
+              <text class="detail-text">{{item.score}}分</text>
+            </view>
+            <!-- 伴侣头像 -->
+            <view class="detail-item partners" wx:if="{{item.partners && item.partners.length > 0}}">
+              <view class="partner-avatar" wx:for="{{item.partners}}" wx:key="index" wx:for-item="partner">
+                <text class="avatar-text">{{partner.charAt(0)}}</text>
+              </view>
+            </view>
+            <!-- 姿势 -->
+            <view class="detail-item poses" wx:if="{{item.positions && item.positions.length > 0}}">
+              <text class="pose-tag" wx:for="{{item.positions}}" wx:key="index">{{item}}</text>
+            </view>
+          </view>
+
+          <!-- 自慰记录详情 -->
+          <view wx:if="{{item.type === 'masturbation'}}" class="record-details masturbation-record">
+            <!-- 持续时长 -->
+            <view class="detail-item" wx:if="{{item.duration}}">
+              <text class="detail-icon">⏱️</text>
+              <text class="detail-text">{{item.duration}}分钟</text>
+            </view>
+            <!-- 质量评分 -->
+            <view class="detail-item" wx:if="{{item.score}}">
+              <text class="detail-icon">⭐</text>
+              <text class="detail-text">{{item.score}}分</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!isLoading && records.length === 0}}" class="empty-state">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无记录</text>
+      <text class="empty-subtext">点击上方按钮添加第一条记录</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{isLoading && records.length > 0}}" class="loading-more">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <view wx:if="{{!hasMore && records.length > 0}}" class="no-more">
+      <text>没有更多记录了</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "timer": "/components/timer/timer"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "navigationBarTitleText": "爱了么"
+}

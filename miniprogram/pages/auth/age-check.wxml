@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="content">
+    <text class="title">年龄确认</text>
+
+    <view class="question">
+      <text class="question-text">您是否已满</text>
+      <text class="question-highlight">18周岁？</text>
+    </view>
+
+    <view class="button-group">
+      <button class="btn btn-yes" bindtap="onYes">是</button>
+      <button class="btn btn-no" bindtap="onNo">否</button>
+    </view>
+  </view>
+</view>

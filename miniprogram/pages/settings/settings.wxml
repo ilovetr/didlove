@@ -1,0 +1,130 @@
+<!--pages/settings/settings.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-avatar">
+      <text class="avatar-text">{{userAvatar}}</text>
+    </view>
+    <view class="user-info">
+      <text class="user-name">{{userName}}</text>
+      <text class="user-id">ID: {{userId}}</text>
+    </view>
+    <text class="edit-icon" bindtap="editProfile">✏️</text>
+  </view>
+
+  <!-- 设置列表 -->
+  <view class="settings-section">
+    <view class="section-title">个人设置</view>
+    
+    <view class="setting-item" bindtap="goToProfile">
+      <view class="item-left">
+        <text class="item-icon">👤</text>
+        <text class="item-text">个人资料</text>
+      </view>
+      <text class="item-arrow">></text>
+    </view>
+
+    <view class="setting-item" bindtap="goToPartners">
+      <view class="item-left">
+        <text class="item-icon">💑</text>
+        <text class="item-text">伴侣管理</text>
+      </view>
+      <view class="item-right">
+        <text class="item-badge" wx:if="{{partnerCount > 0}}">{{partnerCount}}</text>
+        <text class="item-arrow">></text>
+      </view>
+    </view>
+
+    <view class="setting-item" bindtap="goToLocations">
+      <view class="item-left">
+        <text class="item-icon">📍</text>
+        <text class="item-text">常用地点</text>
+      </view>
+      <text class="item-arrow">></text>
+    </view>
+  </view>
+
+  <view class="settings-section">
+    <view class="section-title">安全设置</view>
+    
+    <view class="setting-item">
+      <view class="item-left">
+        <text class="item-icon">🔒</text>
+        <text class="item-text">应用锁</text>
+      </view>
+      <switch checked="{{appLockEnabled}}" bindchange="toggleAppLock" color="#FF6B9D"/>
+    </view>
+
+    <view class="setting-item" wx:if="{{appLockEnabled}}" bindtap="goToEmbarrassment">
+      <view class="item-left">
+        <text class="item-icon">😳</text>
+        <text class="item-text">防尴尬模式</text>
+      </view>
+      <view class="item-right">
+        <text class="item-status">{{embarrassmentEnabled ? '已开启' : '未开启'}}</text>
+        <text class="item-arrow">></text>
+      </view>
+    </view>
+
+    <view class="setting-item" bindtap="changePassword">
+      <view class="item-left">
+        <text class="item-icon">🔑</text>
+        <text class="item-text">修改密码</text>
+      </view>
+      <text class="item-arrow">></text>
+    </view>
+  </view>
+
+  <view class="settings-section">
+    <view class="section-title">通知设置</view>
+    
+    <view class="setting-item">
+      <view class="item-left">
+        <text class="item-icon">🔔</text>
+        <text class="item-text">应用内通知</text>
+      </view>
+      <switch checked="{{inAppNotification}}" bindchange="toggleInAppNotification" color="#FF6B9D"/>
+    </view>
+
+    <view class="setting-item">
+      <view class="item-left">
+        <text class="item-icon">📱</text>
+        <text class="item-text">系统推送</text>
+      </view>
+      <switch checked="{{systemPush}}" bindchange="toggleSystemPush" color="#FF6B9D"/>
+    </view>
+  </view>
+
+  <view class="settings-section">
+    <view class="section-title">其他</view>
+    
+    <view class="setting-item" bindtap="clearCache">
+      <view class="item-left">
+        <text class="item-icon">🗑️</text>
+        <text class="item-text">清除缓存</text>
+      </view>
+      <view class="item-right">
+        <text class="item-subtext">{{cacheSize}}</text>
+        <text class="item-arrow">></text>
+      </view>
+    </view>
+
+    <view class="setting-item" bindtap="aboutUs">
+      <view class="item-left">
+        <text class="item-icon">ℹ️</text>
+        <text class="item-text">关于我们</text>
+      </view>
+      <text class="item-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text class="version-text">爱了么 v{{version}}</text>
+  </view>
+</view>

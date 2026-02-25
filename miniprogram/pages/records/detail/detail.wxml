@@ -1,0 +1,118 @@
+<view class="container">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-bar-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-bar-title">记录详情</text>
+    <view class="nav-bar-right">
+      <text class="edit-btn" bindtap="onEdit">编辑</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{isLoading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 记录内容 -->
+  <scroll-view class="content" scroll-y="true" wx:if="{{!isLoading && record}}">
+    <!-- 日期展示 -->
+    <view class="date-section">
+      <text class="date-text">{{record.date}}</text>
+      <text class="week-text">{{record.weekday}}</text>
+    </view>
+
+    <!-- 记录信息 -->
+    <view class="info-section">
+      <!-- 类型标签 -->
+      <view class="type-tag {{recordType === 'sex' ? 'tag-sex' : 'tag-masturbation'}}">
+        {{recordType === 'sex' ? '爱爱记录' : '自慰记录'}}
+      </view>
+
+      <!-- 信息项列表 -->
+      <view class="info-list">
+        <view class="info-item" wx:if="{{record.time}}">
+          <text class="info-label">时间</text>
+          <text class="info-value">{{record.time}}</text>
+        </view>
+
+        <view class="info-item" wx:if="{{record.duration}}">
+          <text class="info-label">持续时长</text>
+          <text class="info-value">{{record.duration}} 分钟</text>
+        </view>
+
+        <view class="info-item" wx:if="{{record.partner_name}}">
+          <text class="info-label">伴侣</text>
+          <text class="info-value">{{record.partner_name}}</text>
+        </view>
+
+        <view class="info-item" wx:if="{{record.protection}}">
+          <text class="info-label">保护措施</text>
+          <text class="info-value">{{record.protection}}</text>
+        </view>
+
+        <view class="info-item" wx:if="{{record.ejaculation_count}}">
+          <text class="info-label">射精次数</text>
+          <text class="info-value">{{record.ejaculation_count}}</text>
+        </view>
+
+        <view class="info-item" wx:if="{{record.ejaculation_position}}">
+          <text class="info-label">射精位置</text>
+          <text class="info-value">{{record.ejaculation_position}}</text>
+        </view>
+
+        <view class="info-item" wx:if="{{record.score}}">
+          <text class="info-label">质量评分</text>
+          <view class="star-rating">
+            <text class="star {{record.score >= item ? 'filled' : ''}}" wx:for="{{starList}}" wx:key="*this">★</text>
+          </view>
+        </view>
+
+        <view class="info-item" wx:if="{{record.locations && record.locations.length > 0}}">
+          <text class="info-label">地点</text>
+          <text class="info-value">{{record.locations.join('、')}}</text>
+        </view>
+
+        <view class="info-item" wx:if="{{record.positions && record.positions.length > 0}}">
+          <text class="info-label">姿势</text>
+          <text class="info-value">{{record.positions.join('、')}}</text>
+        </view>
+
+        <view class="info-item" wx:if="{{record.initiators && record.initiators.length > 0}}">
+          <text class="info-label">发起者</text>
+          <text class="info-value">{{record.initiators.join('、')}}</text>
+        </view>
+
+        <view class="info-item" wx:if="{{record.toys && record.toys.length > 0}}">
+          <text class="info-label">情趣道具</text>
+          <text class="info-value">{{record.toys.join('、')}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 照片展示区 -->
+    <view class="photo-section" wx:if="{{record.photos && record.photos.length > 0}}">
+      <text class="section-title">照片</text>
+      <scroll-view class="photo-list" scroll-x="true">
+        <image 
+          class="photo-item" 
+          wx:for="{{record.photos}}" 
+          wx:key="*this"
+          src="{{item}}" 
+          mode="aspectFill"
+          bindtap="onPreviewPhoto"
+          data-url="{{item}}"
+        />
+      </scroll-view>
+    </view>
+
+    <!-- 删除按钮 -->
+    <view class="delete-section">
+      <button class="delete-btn" bindtap="onDelete">删除记录</button>
+    </view>
+
+    <!-- 底部留白 -->
+    <view class="bottom-padding"></view>
+  </scroll-view>
+</view>

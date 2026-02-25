@@ -1,0 +1,3 @@
+<view class="container">
+  <timer visible="{{true}}" bind:close="onTimerClose" bind:selectType="onTimerSelectType"/>
+</view>

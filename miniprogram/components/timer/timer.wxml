@@ -1,0 +1,32 @@
+<view class="timer-mask {{visible ? 'show' : ''}}" bindtap="onClose">
+  <view class="timer-popup {{visible ? 'show' : ''}}" catchtap="preventBubble">
+    <!-- 计时中状态 -->
+    <view class="timer-content" wx:if="{{isRunning}}">
+      <!-- 时间显示 -->
+      <view class="time-display">
+        <text class="time-text">{{timeText}}</text>
+        <text class="time-label">（时:分:秒）</text>
+      </view>
+
+      <!-- 按钮区域 -->
+      <view class="button-area">
+        <button class="btn-pause" bindtap="onPauseResume">
+          {{isPaused ? '继续' : '暂停'}}
+        </button>
+        <button class="btn-end" bindtap="onEnd">结束</button>
+      </view>
+    </view>
+
+    <!-- 选择记录类型状态 -->
+    <view class="type-select-content" wx:if="{{showTypeSelect}}">
+      <text class="select-title">选择记录类型</text>
+      <view class="type-buttons">
+        <button class="btn-type btn-sex" bindtap="onSelectType" data-type="sex">爱爱</button>
+        <button class="btn-type btn-masturbation" bindtap="onSelectType" data-type="masturbation">自慰</button>
+      </view>
+    </view>
+
+    <!-- 关闭按钮 -->
+    <view class="close-btn" bindtap="onClose">×</view>
+  </view>
+</view>

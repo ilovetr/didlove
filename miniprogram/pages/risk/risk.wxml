@@ -1,0 +1,139 @@
+<view class="container">
+  <!-- 顶部操作栏 -->
+  <view class="header-actions">
+    <text class="header-action" bindtap="closeRiskTracking">关闭风险跟踪</text>
+    <text class="header-action" bindtap="manageReportInfo">管理上报信息</text>
+  </view>
+
+  <!-- 页面内容区域 -->
+  <scroll-view class="content-scroll" scroll-y="true">
+    <!-- 未订阅状态 -->
+    <view wx:if="{{!isSubscribed}}" class="unsubscribed-section">
+      <view class="lock-icon-wrapper">
+        <text class="lock-icon-text">🔒</text>
+      </view>
+      <text class="unsub-title">订阅后开启风险检测</text>
+      <text class="unsub-desc">构建您的私人性健康防护网络</text>
+      <button class="subscribe-btn" bindtap="goToSubscribe">立即订阅</button>
+    </view>
+
+    <!-- 无感染风险状态 -->
+    <view wx:elif="{{riskStatus === 'safe'}}" class="risk-section safe-section">
+      <!-- 上半部分：状态信息 -->
+      <view class="status-area">
+        <!-- 主状态图标 -->
+        <image class="main-status-icon" src="/assets/icons/safe.svg" mode="aspectFit"/>
+        
+        <!-- 状态标题 -->
+        <text class="main-status-title safe">无感染风险</text>
+        
+        <!-- 请注意标题 -->
+        <text class="notice-title-outside">请注意</text>
+        
+        <!-- 注意事项内容 -->
+        <view class="notice-content-outside">
+          <text class="notice-line">此结论基于用户上传的个人记录及风险上报进行推导</text>
+          <text class="notice-line">得出，仅供用户参考，不作为最终事实依据。</text>
+          <text class="notice-line">关注个人健康，身体不适时请务必及时就医。</text>
+        </view>
+      </view>
+
+      <!-- 下半部分：按钮和提示 -->
+      <view class="action-area">
+        <!-- 上报按钮组 -->
+        <view class="report-buttons">
+          <view class="report-btn suspected" bindtap="reportSuspected">
+            <text class="btn-line">近期有风险性行为，</text>
+            <text class="btn-line">疑似感染上报</text>
+          </view>
+          <view class="report-btn confirmed" bindtap="reportConfirmed">
+            <text class="btn-line">已就医确诊，</text>
+            <text class="btn-line">感染上报</text>
+          </view>
+        </view>
+
+        <!-- 底部提示 -->
+        <view class="bottom-tips">
+          <image class="tips-icon" src="/assets/icons/lock.svg" mode="aspectFit"/>
+          <text class="tips-text">所有记录本地加密，服务器仅存脱敏摘要</text>
+        </view>
+        <text class="learn-more" bindtap="learnEncryption">了解爱了么加密机制</text>
+      </view>
+    </view>
+
+    <!-- 疑似感染风险状态 -->
+    <view wx:elif="{{riskStatus === 'warning'}}" class="risk-section warning-section">
+      <!-- 主状态图标 -->
+      <image class="main-status-icon" src="/assets/icons/suspected.svg" mode="aspectFit"/>
+      
+      <!-- 风险数量 -->
+      <text class="risk-count warning">{{suspectedCount}}条疑似感染风险</text>
+      
+      <!-- 提示信息 -->
+      <text class="risk-tip">请勿惊慌，关注自身健康，身体不适及时就医，填写风险反馈后关闭本次通知</text>
+
+      <!-- 风险列表 -->
+      <view class="risk-list">
+        <view class="risk-item" wx:for="{{suspectedList}}" wx:key="index">
+          <text class="risk-date">{{item.date}}期间有疑似感染风险</text>
+          <text class="risk-source">- 来源{{item.source}}</text>
+        </view>
+      </view>
+
+      <!-- 注意事项 -->
+      <view class="notice-box">
+        <text class="notice-title">请注意</text>
+        <text class="notice-content">此结论基于用户上传的个人记录及风险上报进行推导得出，仅供用户参考，不作为最终事实依据。关注个人健康，身体不适时请务必及时就医。</text>
+      </view>
+
+      <!-- 风险反馈按钮 -->
+      <button class="feedback-btn" bindtap="submitRiskFeedback">风险反馈</button>
+
+      <!-- 底部提示 -->
+      <view class="bottom-tips">
+        <text class="tips-icon-text">🔒</text>
+        <text class="tips-text">所有记录本地加密，服务器仅存脱敏摘要</text>
+      </view>
+      <text class="learn-more" bindtap="learnEncryption">了解爱了么加密机制</text>
+    </view>
+
+    <!-- 确诊感染状态 -->
+    <view wx:elif="{{riskStatus === 'danger'}}" class="risk-section danger-section">
+      <!-- 主状态图标 -->
+      <image class="main-status-icon" src="/assets/icons/infection.svg" mode="aspectFit"/>
+      
+      <!-- 风险数量 -->
+      <text class="risk-count danger">{{confirmedCount}}条感染风险</text>
+      
+      <!-- 提示信息 -->
+      <text class="risk-tip">请关注自身健康并及时就医，如已确诊请提交上报信息</text>
+
+      <!-- 风险列表 -->
+      <view class="risk-list danger">
+        <view class="risk-item danger" wx:for="{{confirmedList}}" wx:key="index">
+          <text class="risk-date">{{item.date}}期间有疑似感染风险</text>
+          <text class="risk-source">- 来源{{item.source}}</text>
+        </view>
+      </view>
+
+      <!-- 注意事项 -->
+      <view class="notice-box">
+        <text class="notice-title">请注意</text>
+        <text class="notice-content">此结论基于用户上传的个人记录及风险上报进行推导得出，仅供用户参考，不作为最终事实依据。关注个人健康，身体不适时请务必及时就医。</text>
+      </view>
+
+      <!-- 风险反馈按钮 -->
+      <button class="feedback-btn danger" bindtap="submitRiskFeedback">风险反馈</button>
+
+      <!-- 底部提示 -->
+      <view class="bottom-tips">
+        <image class="tips-icon" src="/assets/icons/lock.svg" mode="aspectFit"/>
+        <text class="tips-text">所有记录本地加密，服务器仅存脱敏摘要</text>
+      </view>
+      <text class="learn-more" bindtap="learnEncryption">了解爱了么加密机制</text>
+    </view>
+    
+    <!-- 底部留白，为tabBar留出空间 -->
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

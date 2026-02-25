@@ -1,0 +1,234 @@
+/* 自定义tabBar样式 */
+
+.tab-bar {
+  position: fixed;
+  bottom: 60rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680rpx;
+  height: 116rpx;
+  z-index: 100;
+}
+
+.tab-bar-bg {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  width: 100%;
+  height: 100%;
+}
+
+/* 左侧添加按钮 */
+.menu-left {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  gap: 8rpx;
+  width: 116rpx;
+  height: 116rpx;
+  background: #FFFFFF;
+  box-shadow: 0rpx -4rpx 8rpx rgba(0, 0, 0, 0.1), inset 0rpx 4rpx 6.6rpx -4rpx #FFFFFF;
+  border-radius: 64rpx;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.add-btn-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  gap: 8rpx;
+  width: 116rpx;
+  height: 116rpx;
+  background: #FFFFFF;
+  box-shadow: 0rpx -4rpx 8rpx rgba(0, 0, 0, 0.1), inset 0rpx 4rpx 6.6rpx -4rpx #FFFFFF;
+  border-radius: 64rpx;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.add-btn-inner {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-icon {
+  font-size: 48rpx;
+  color: #9CA3AF;
+  font-weight: 300;
+  line-height: 1;
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.add-icon.active {
+  transform: rotate(45deg);
+}
+
+/* 右侧导航按钮组 */
+.menu-right {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 20rpx;
+  gap: 8rpx;
+  flex: 1;
+  height: 116rpx;
+  background: #FFFFFF;
+  box-shadow: 0rpx -4rpx 8rpx rgba(0, 0, 0, 0.1), inset 0rpx 4rpx 6.6rpx -4rpx #FFFFFF;
+  border-radius: 64rpx;
+  flex: none;
+  order: 1;
+  flex-grow: 1;
+  box-sizing: border-box;
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 30rpx;
+  gap: 4rpx;
+  flex: 1;
+  height: 100rpx;
+  border-radius: 500rpx;
+}
+
+.nav-btn.active {
+  background: #E8F1FF;
+  box-shadow: 0rpx 2rpx 3.2rpx rgba(255, 255, 255, 0.71), 
+              0rpx 8rpx 8rpx rgba(0, 0, 0, 0.25), 
+              inset 0rpx -14rpx 22.6rpx rgba(255, 255, 255, 0.83), 
+              inset 0rpx -20rpx 14.2rpx rgba(150, 105, 255, 0.26), 
+              inset 0rpx 4rpx 1rpx rgba(16, 0, 237, 0.44), 
+              inset 0rpx 18rpx 9.6rpx rgba(255, 255, 255, 0.81);
+}
+
+.nav-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 4rpx;
+}
+
+.nav-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  text-align: center;
+  line-height: 32rpx;
+  color: #9CA3AF;
+}
+
+.nav-btn.active .nav-text {
+  color: #6922C5;
+}
+
+/* 添加菜单遮罩层 */
+.add-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+/* 添加菜单弹窗 */
+.add-menu-popup {
+  position: fixed;
+  left: 40rpx;
+  bottom: 200rpx;
+  z-index: 1001;
+}
+
+.add-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 40rpx 58rpx;
+  gap: 48rpx;
+  background: #FFFFFF;
+  box-shadow: 0rpx -4rpx 12rpx rgba(0, 0, 0, 0.15), 
+              0rpx 4rpx 3.6rpx -4rpx rgba(255, 255, 255, 0.9), 
+              0rpx 4rpx 10.2rpx -10rpx rgba(0, 0, 0, 0.25), 
+              inset 0rpx 4rpx 4.6rpx rgba(84, 39, 245, 0.07), 
+              inset 0rpx -18rpx 14.6rpx -2rpx rgba(255, 255, 255, 0.64);
+  border-radius: 40rpx;
+}
+
+.add-menu-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.menu-icon-wrapper {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-icon-wrapper.timer {
+  background: #7B68EE;
+}
+
+.menu-icon-wrapper.period {
+  background: #FFB6C1;
+}
+
+.menu-icon-wrapper.masturbation {
+  background: #4A90E2;
+}
+
+.menu-icon-wrapper.sex {
+  background: #E74C3C;
+}
+
+.menu-item-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.menu-item-text {
+  font-size: 32rpx;
+  color: #333333;
+}
+
+/* 计时器弹窗 */
+.timer-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.timer-container {
+  width: 90%;
+  max-width: 600rpx;
+}

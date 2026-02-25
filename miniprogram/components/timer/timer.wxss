@@ -1,0 +1,150 @@
+/* 遮罩层 */
+.timer-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1000;
+}
+
+.timer-mask.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 弹窗容器 */
+.timer-popup {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 32px;
+  width: 80%;
+  max-width: 320px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  position: relative;
+  transform: scale(0.8);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.timer-popup.show {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* 计时内容 */
+.timer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 时间显示 */
+.time-display {
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.time-text {
+  font-size: 48px;
+  font-weight: bold;
+  color: #2C3E50;
+  font-family: 'Courier New', monospace;
+}
+
+.time-label {
+  font-size: 14px;
+  color: #7F8C8D;
+  margin-top: 8px;
+}
+
+/* 按钮区域 */
+.button-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.btn-pause, .btn-end, .btn-type {
+  width: 160px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FFFFFF;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  transition: transform 0.1s ease;
+}
+
+.btn-pause:active, .btn-end:active, .btn-type:active {
+  transform: scale(0.95);
+}
+
+.btn-pause {
+  background-color: #7F8C8D;
+}
+
+.btn-end {
+  background-color: #FF6B81;
+}
+
+/* 类型选择内容 */
+.type-select-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.select-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #2C3E50;
+  margin-bottom: 24px;
+}
+
+.type-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.btn-sex {
+  background-color: #FF6B81;
+}
+
+.btn-masturbation {
+  background-color: #5DADE2;
+}
+
+/* 关闭按钮 */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #7F8C8D;
+  cursor: pointer;
+}

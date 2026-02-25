@@ -1,0 +1,206 @@
+<view class="container">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-bar-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-bar-title">添加爱爱记录</text>
+    <view class="nav-bar-right">
+      <text class="save-btn" bindtap="onSave" wx:if="{{!isSubmitting}}">保存</text>
+      <text class="save-btn disabled" wx:if="{{isSubmitting}}">保存中...</text>
+    </view>
+  </view>
+
+  <scroll-view class="form-container" scroll-y="true">
+    <!-- 时间选择 -->
+    <view class="form-section">
+      <view class="section-title">记录时间</view>
+      <picker mode="multiSelector" bindchange="onTimeChange" bindcolumnchange="onTimeColumnChange" value="{{timeIndex}}" range="{{timeRange}}">
+        <view class="picker-value">{{recordTime}}</view>
+      </picker>
+    </view>
+
+    <!-- 伴侣选择 -->
+    <view class="form-section">
+      <view class="section-title">伴侣 <text class="add-tag" bindtap="onAddPartner">+添加</text></view>
+      <!-- 点击打开选择器 -->
+      <view class="partner-picker-trigger" bindtap="onOpenPartnerPicker">
+        <block wx:if="{{selectedPartners.length > 0}}">
+          <view class="selected-partners-display">
+            <view class="selected-partner-item" wx:for="{{selectedPartners}}" wx:key="id">
+              <image wx:if="{{item.avatar}}" class="selected-partner-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+              <view wx:else class="selected-partner-avatar-placeholder">{{item.name[0]}}</view>
+              <text class="selected-partner-name">{{item.name}}</text>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <text class="placeholder-text">请选择伴侣</text>
+        </block>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </view>
+
+    <!-- 伴侣选择器弹窗 -->
+    <view wx:if="{{showPartnerPicker}}" class="picker-mask" bindtap="onClosePartnerPicker">
+      <view class="picker-content" catchtap="onPickerContentTap">
+        <view class="picker-header">
+          <text class="picker-title">选择伴侣</text>
+          <text class="picker-confirm" bindtap="onConfirmPartnerPicker">确定</text>
+        </view>
+        <view class="picker-body">
+          <view class="picker-partner-list">
+            <view class="picker-partner-item {{item.selected ? 'selected' : ''}}"
+                  wx:for="{{partnerPickerList}}"
+                  wx:key="id"
+                  bindtap="onPickerPartnerSelect"
+                  data-id="{{item.id}}">
+              <image wx:if="{{item.avatar}}" class="picker-partner-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+              <view wx:else class="picker-partner-avatar-placeholder">{{item.name[0]}}</view>
+              <text class="picker-partner-name">{{item.name}}</text>
+              <view wx:if="{{item.selected}}" class="picker-check-icon">✓</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 持续时间 -->
+    <view class="form-section">
+      <view class="section-title">持续时间</view>
+      <slider class="duration-slider" min="1" max="180" value="{{duration}}" show-value bindchanging="onDurationChange"/>
+      <view class="duration-label">{{duration}} 分钟</view>
+    </view>
+
+    <!-- 保护措施 -->
+    <view class="form-section">
+      <view class="section-title">保护措施</view>
+      <view class="tag-list">
+        <view class="tag {{protection === item.value ? 'selected' : ''}}"
+              wx:for="{{protectionOptions}}"
+              wx:key="value"
+              bindtap="onProtectionSelect"
+              data-value="{{item.value}}">
+          <text class="tag-icon">{{item.icon}}</text>
+          <text class="tag-text">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 射精次数 -->
+    <view class="form-section">
+      <view class="section-title">射精次数</view>
+      <view class="tag-list">
+        <view class="tag {{ejaculationCount === item.value ? 'selected' : ''}}" 
+              wx:for="{{ejaculationOptions}}" 
+              wx:key="value"
+              bindtap="onEjaculationCountSelect"
+              data-value="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 射精位置 -->
+    <view class="form-section">
+      <view class="section-title">射精位置（可多选）</view>
+      <view class="tag-list">
+        <view class="tag {{item.selected ? 'selected' : ''}}"
+              wx:for="{{positionOptions}}"
+              wx:key="value"
+              bindtap="onEjaculationPositionSelect"
+              data-value="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 质量评分 -->
+    <view class="form-section">
+      <view class="section-title">质量评分</view>
+      <view class="star-rating">
+        <text class="star {{score >= item ? 'filled' : ''}}"
+              wx:for="{{starList}}"
+              wx:key="*this"
+              bindtap="onScoreSelect"
+              data-score="{{item}}">★</text>
+      </view>
+      <text class="score-label" wx:if="{{score > 0}}">{{score}} 分</text>
+    </view>
+
+    <!-- 地点 -->
+    <view class="form-section">
+      <view class="section-title">地点（可多选）</view>
+      <view class="tag-list">
+        <view class="tag {{item.selected ? 'selected' : ''}}"
+              wx:for="{{locationOptions}}"
+              wx:key="value"
+              bindtap="onLocationSelect"
+              data-value="{{item.value}}">
+          <text class="tag-icon">{{item.icon}}</text>
+          <text class="tag-text">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 姿势 -->
+    <view class="form-section">
+      <view class="section-title">姿势（可多选）</view>
+      <view class="tag-list">
+        <view class="tag {{item.selected ? 'selected' : ''}}"
+              wx:for="{{poseOptions}}"
+              wx:key="value"
+              bindtap="onPoseSelect"
+              data-value="{{item.value}}">
+          <text class="tag-icon">{{item.icon}}</text>
+          <text class="tag-text">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 发起者 -->
+    <view class="form-section">
+      <view class="section-title">发起者（可多选）</view>
+      <view class="tag-list">
+        <view class="tag {{item.selected ? 'selected' : ''}}"
+              wx:for="{{initiatorOptions}}"
+              wx:key="value"
+              bindtap="onInitiatorSelect"
+              data-value="{{item.value}}">{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 情趣道具 -->
+    <view class="form-section">
+      <view class="section-title">情趣道具（可多选）</view>
+      <view class="tag-list">
+        <view class="tag {{item.selected ? 'selected' : ''}}"
+              wx:for="{{toyOptions}}"
+              wx:key="value"
+              bindtap="onToySelect"
+              data-value="{{item.value}}">
+          <text class="tag-icon">{{item.icon}}</text>
+          <text class="tag-text">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 照片 -->
+    <view class="form-section">
+      <view class="section-title">照片</view>
+      <view class="photo-list">
+        <view class="photo-item" wx:for="{{photos}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill"/>
+          <view class="delete-btn" bindtap="onDeletePhoto" data-index="{{index}}">×</view>
+        </view>
+        <view class="photo-add" bindtap="onAddPhoto" wx:if="{{photos.length < 9}}">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加照片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部留白 -->
+    <view class="bottom-padding"></view>
+  </scroll-view>
+</view>

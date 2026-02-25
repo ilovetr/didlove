@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="content">
+    <view class="logo-section">
+      <view class="logo">💖</view>
+      <text class="brand-name">爱了么</text>
+    </view>
+
+    <view class="slogan">
+      <text class="slogan-text">记录您的</text>
+      <text class="slogan-text">健康生活</text>
+    </view>
+
+    <button class="login-btn" bindtap="onWechatLogin">
+      <text class="btn-icon">💬</text>
+      <text class="btn-text">微信登录</text>
+    </button>
+
+    <view class="agreement">
+      <text class="agreement-text">登录即表示同意</text>
+      <text class="agreement-link" bindtap="onViewAgreement">《用户协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link" bindtap="onViewPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/auth/age-check",
+    "pages/auth/gender-select",
+    "pages/auth/login",
+    "pages/auth/minor-notice",
+    "pages/index/index",
+    "pages/records/records",
+    "pages/records/add/add",
+    "pages/records/add_masturbation/add_masturbation",
+    "pages/records/detail/detail",
+    "pages/records/calendar/calendar",
+    "pages/partners/partners",
+    "pages/partners/add/add",
+    "pages/profile/profile",
+    "pages/settings/settings",
+    "pages/risk/risk",
+    "pages/friends/friends",
+    "pages/timer/timer"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "爱了么",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F9FA"
+  },
+  "tabBar": {
+    "custom": true,
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/risk/risk",
+        "text": "风险"
+      },
+      {
+        "pagePath": "pages/friends/friends",
+        "text": "好友"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

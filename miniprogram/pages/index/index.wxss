@@ -1,0 +1,328 @@
+/* 首页样式 - 根据设计图重新设计 */
+
+.container {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 24rpx;
+  padding-bottom: 200rpx;
+}
+
+/* 顶部导航栏 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.partner-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.partner-avatar {
+  box-sizing: border-box;
+  width: 94rpx;
+  height: 94rpx;
+  border: 2rpx solid #F7EFFF;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFB3C6 100%);
+}
+
+.partner-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* 右侧按钮容器 */
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0rpx 4rpx 6.6rpx -4rpx #FFFFFF;
+  border-radius: 32rpx;
+  padding: 12rpx;
+}
+
+/* 云同步按钮 - 根据设计图 */
+.cloud-sync {
+  width: 104rpx;
+  height: 84rpx;
+  border-radius: 500rpx;
+  background: #E8F1FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cloud-icon {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+/* 月份选择器和视图切换 */
+.month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.month-selector {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.month-text {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #333333;
+}
+
+.dropdown-icon {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 视图切换容器 - 根据设计图 */
+.view-switcher {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+  background: #E8F1FF;
+  border-radius: 500rpx;
+  padding: 6rpx;
+}
+
+/* 视图按钮 */
+.view-btn {
+  width: 116rpx;
+  height: 64rpx;
+  border-radius: 500rpx;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-btn.active {
+  background: #E8F1FF;
+  box-shadow: 0rpx 4rpx 3.6rpx -4rpx rgba(255, 255, 255, 0.9), 
+              0rpx 12rpx 17.4rpx -10rpx rgba(0, 0, 0, 0.25), 
+              inset 0rpx 4rpx 4.6rpx rgba(84, 39, 245, 0.07), 
+              inset 0rpx -18rpx 14.6rpx -2rpx rgba(255, 255, 255, 0.64), 
+              inset 0rpx -28rpx 17.8rpx rgba(249, 179, 255, 0.25), 
+              inset 0rpx 16rpx 10.2rpx rgba(255, 255, 255, 0.68);
+}
+
+.view-icon {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.list-icon {
+  font-size: 32rpx;
+  color: #3268FF;
+}
+
+.view-btn.active .view-icon {
+  filter: drop-shadow(0rpx 2rpx 4rpx rgba(0,0,0,0.2));
+}
+
+/* 日历视图 - 无背景卡片 */
+.calendar-view {
+  margin-bottom: 32rpx;
+}
+
+.week-header {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 24rpx;
+}
+
+.week-day {
+  font-size: 28rpx;
+  color: #999999;
+  width: 80rpx;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8rpx;
+}
+
+.date-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 0;
+  border-radius: 500rpx;
+  position: relative;
+  min-height: 90rpx;
+}
+
+.date-cell.other-month {
+  opacity: 0.4;
+}
+
+/* 今天选中状态 - 蓝色圆形背景 */
+.date-cell.today {
+  background: #4A90E2;
+}
+
+.date-cell.today .date-num {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.date-num {
+  font-size: 30rpx;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.date-marks {
+  display: flex;
+  gap: 4rpx;
+  position: absolute;
+  bottom: 4rpx;
+}
+
+.mark {
+  font-size: 20rpx;
+}
+
+.mark-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 列表视图 */
+.list-view {
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-date {
+  width: 160rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.record-type {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.type-icon {
+  font-size: 32rpx;
+}
+
+.type-text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.record-info {
+  display: flex;
+  gap: 16rpx;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #999999;
+  font-size: 28rpx;
+}
+
+/* 月统计卡片 */
+.month-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 70rpx;
+  padding: 24rpx 80rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 40rpx;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+  margin-bottom: 4rpx;
+}
+
+.stat-num {
+  font-size: 52rpx;
+  font-weight: 600;
+}
+
+.stat-num.sex {
+  color: #E74C3C;
+}
+
+.stat-num.masturbation {
+  color: #7B68EE;
+}
+
+.stat-unit {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.stat-days {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 100rpx;
+  background-color: #E8E8E8;
+}
+
+/* 底部留白，为tabBar留出空间 */
+.bottom-space {
+  height: 180rpx;
+}

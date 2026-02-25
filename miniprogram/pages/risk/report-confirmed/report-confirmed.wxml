@@ -1,0 +1,85 @@
+<view class="container">
+  <!-- 确诊症状 -->
+  <view class="form-section">
+    <text class="section-title">确诊症状 *</text>
+    <view class="symptom-tags">
+      <view class="tag {{selectedSymptoms.includes(item.name) ? 'active' : ''}}" 
+            wx:for="{{symptoms}}" 
+            wx:key="index"
+            bindtap="selectSymptom"
+            data-item="{{item.name}}">
+        {{item.name}}
+      </view>
+    </view>
+    <!-- 选择艾滋病或梅毒后显示分期选项 -->
+    <view class="stage-section" wx:if="{{showStage}}">
+      <text class="stage-title">{{stageTitle}}</text>
+      <view class="stage-tags">
+        <view class="stage-tag {{selectedStage === item ? 'active' : ''}}" 
+              wx:for="{{stages}}" 
+              wx:key="index"
+              bindtap="selectStage"
+              data-item="{{item}}">
+          {{item}}
+        </view>
+      </view>
+    </view>
+    <!-- 选择其它时显示输入框 -->
+    <view class="other-input-section" wx:if="{{showOtherInput}}">
+      <input class="other-input" 
+             placeholder="请输入具体症状" 
+             value="{{otherSymptom}}"
+             bindinput="onOtherInput"/>
+    </view>
+  </view>
+
+  <!-- 确诊时间 -->
+  <view class="form-section">
+    <text class="section-title">确诊时间 *</text>
+    <picker mode="date" value="{{confirmDate}}" bindchange="onDateChange">
+      <view class="date-picker">
+        <text wx:if="{{!confirmDate}}" class="placeholder">请选择日期</text>
+        <text wx:else class="date-text">{{confirmDate}}</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 感染记录 -->
+  <view class="form-section">
+    <text class="section-title">感染记录 *</text>
+    <view class="record-selector" bindtap="selectRecords">
+      <text wx:if="{{selectedRecords.length === 0}}" class="placeholder">选择做爱记录</text>
+      <view wx:else class="selected-list">
+        <view class="selected-item" wx:for="{{selectedRecords}}" wx:key="index">
+          {{item.date}} 做爱
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 确认病历单 -->
+  <view class="form-section">
+    <text class="section-title">确认病历单</text>
+    <text class="section-tip">病历信息用于备案，本地加密后上传，请务必上传真实病历。</text>
+    <view class="image-section">
+      <view class="image-list">
+        <view class="image-item" wx:for="{{medicalImages}}" wx:key="index">
+          <image src="{{item}}" mode="aspectFill"/>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="add-image" bindtap="chooseImage">
+          <text class="add-icon">+</text>
+          <text class="add-text">拍照/相册</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 确认上报按钮 -->
+  <view class="submit-section">
+    <view class="submit-btn {{canSubmit ? 'active' : ''}}" bindtap="submitReport">
+      确认上报
+    </view>
+    <text class="submit-tip">上报数据将在本地匿名加密后上传，请确认上报信息真实准确</text>
+  </view>
+</view>

@@ -1,0 +1,77 @@
+/* 页面容器 */
+.container {
+  min-height: 100vh;
+  background: #F8F9FA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 内容区域 */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 32px;
+}
+
+/* 标题 */
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2C3E50;
+  margin-bottom: 32px;
+}
+
+/* 性别选项 */
+.gender-options {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 200px;
+}
+
+/* 性别卡片 */
+.gender-card {
+  width: 100%;
+  height: 120px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.gender-card:active {
+  transform: scale(0.95);
+}
+
+/* 性别符号 */
+.gender-symbol {
+  font-size: 48px;
+}
+
+.male .gender-symbol {
+  color: #5DADE2;
+}
+
+.female .gender-symbol {
+  color: #FF6B81;
+}
+
+/* 性别文字 */
+.gender-text {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.male .gender-text {
+  color: #5DADE2;
+}
+
+.female .gender-text {
+  color: #FF6B81;
+}

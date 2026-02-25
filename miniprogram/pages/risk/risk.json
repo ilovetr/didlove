@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "风险检测",
+  "usingComponents": {
+    "timer": "/components/timer/timer"
+  }
+}

@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="nav-bar">
+    <view class="nav-bar-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-bar-title">添加自慰记录</text>
+    <view class="nav-bar-right">
+      <text class="save-btn" bindtap="onSave" wx:if="{{!isSubmitting}}">保存</text>
+      <text class="save-btn disabled" wx:if="{{isSubmitting}}">保存中...</text>
+    </view>
+  </view>
+
+  <scroll-view class="form-container" scroll-y="true">
+    <view class="form-section">
+      <view class="section-title">记录时间</view>
+      <picker mode="multiSelector" bindchange="onTimeChange" bindcolumnchange="onTimeColumnChange" value="{{timeIndex}}" range="{{timeRange}}">
+        <view class="picker-value">{{recordTime}}</view>
+      </picker>
+    </view>
+
+    <view class="form-section">
+      <view class="section-title">持续时间</view>
+      <slider class="duration-slider" min="1" max="120" value="{{duration}}" show-value bindchanging="onDurationChange"/>
+      <view class="duration-label">{{duration}} 分钟</view>
+    </view>
+
+    <view class="form-section">
+      <view class="section-title">射精次数</view>
+      <view class="tag-list">
+        <view class="tag {{ejaculationCount === item.value ? 'selected' : ''}}" 
+              wx:for="{{ejaculationOptions}}" 
+              wx:key="value"
+              bindtap="onEjaculationCountSelect"
+              data-value="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="section-title">质量评分</view>
+      <view class="star-rating">
+        <text class="star {{score >= item ? 'filled' : ''}}"
+              wx:for="{{starList}}"
+              wx:key="*this"
+              bindtap="onScoreSelect"
+              data-score="{{item}}">★</text>
+      </view>
+      <text class="score-label" wx:if="{{score > 0}}">{{score}} 分</text>
+    </view>
+
+    <!-- 照片 -->
+    <view class="form-section">
+      <view class="section-title">照片</view>
+      <view class="photo-list">
+        <view class="photo-item" wx:for="{{photos}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill"/>
+          <view class="delete-btn" bindtap="onDeletePhoto" data-index="{{index}}">×</view>
+        </view>
+        <view class="photo-add" bindtap="onAddPhoto" wx:if="{{photos.length < 9}}">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加照片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-padding"></view>
+  </scroll-view>
+</view>

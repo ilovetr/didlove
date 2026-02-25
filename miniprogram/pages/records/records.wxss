@@ -1,0 +1,338 @@
+/* pages/records/records.wxss */
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  background: var(--bg-surface);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.filter-tabs {
+  display: flex;
+  background: var(--bg-primary);
+  border-radius: 12rpx;
+  padding: 6rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  border-radius: 8rpx;
+}
+
+.tab.active {
+  background: var(--color-primary-pink);
+  color: white;
+  font-weight: 500;
+}
+
+/* 日期筛选 */
+.date-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.date-picker {
+  background: var(--bg-primary);
+  padding: 16rpx 30rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: var(--text-primary);
+  min-width: 180rpx;
+  text-align: center;
+}
+
+.date-separator {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+/* 添加按钮区域 */
+.add-section {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.add-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx;
+  background: var(--bg-surface);
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.add-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.add-text {
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+/* 记录区域 */
+.records-section {
+  background: var(--bg-surface);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.record-count {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 表格表头 */
+.table-header {
+  display: flex;
+  background-color: var(--bg-primary);
+  border-radius: 8rpx;
+  padding: 20rpx 0;
+  margin-bottom: 10rpx;
+}
+
+.th {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.th-date {
+  width: 160rpx;
+}
+
+.th-type {
+  width: 120rpx;
+}
+
+.th-record {
+  flex: 1;
+  text-align: left;
+  padding-left: 20rpx;
+}
+
+/* 记录列表 */
+.record-list {
+  border-top: 1rpx solid var(--border-color);
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+/* 单元格 */
+.td {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.td-date {
+  width: 160rpx;
+  align-items: center;
+}
+
+.date-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.time-text {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+.td-type {
+  width: 120rpx;
+  align-items: center;
+}
+
+.type-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.type-tag.sex {
+  background-color: rgba(255, 107, 157, 0.1);
+}
+
+.type-tag.masturbation {
+  background-color: rgba(107, 157, 255, 0.1);
+}
+
+.type-icon {
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.type-text {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.td-record {
+  flex: 1;
+  padding-left: 20rpx;
+}
+
+/* 记录详情 */
+.record-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  align-items: center;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.detail-icon {
+  font-size: 24rpx;
+}
+
+.detail-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 伴侣头像 */
+.partners {
+  display: flex;
+  gap: 8rpx;
+}
+
+.partner-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary-pink) 0%, var(--color-secondary-pink) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-text {
+  font-size: 24rpx;
+  color: white;
+  font-weight: 500;
+}
+
+/* 姿势标签 */
+.poses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.pose-tag {
+  font-size: 20rpx;
+  color: var(--color-primary-pink);
+  background-color: rgba(255, 107, 157, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.empty-subtext {
+  font-size: 26rpx;
+  color: var(--text-tertiary);
+}
+
+/* 加载更多 */
+.loading-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+  gap: 16rpx;
+}
+
+.loading-spinner {
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid var(--border-color);
+  border-top-color: var(--color-primary-pink);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.no-more {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}

@@ -1,0 +1,62 @@
+<view class="container">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-bar-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-bar-title">记录</text>
+    <view class="nav-bar-right">
+      <text class="view-toggle" bindtap="toggleViewMode">列表</text>
+    </view>
+  </view>
+
+  <!-- 提示条 -->
+  <view class="notice-bar">
+    <text class="notice-icon">🔒</text>
+    <text class="notice-text">所有记录本地加密，服务器仅存脱敏摘要</text>
+    <text class="link-status" wx:if="{{isLinkEnabled}}">链路功能已开启</text>
+  </view>
+
+  <!-- 月份标题 -->
+  <view class="month-header">
+    <view class="month-nav" bindtap="changeMonth" data-direction="prev">
+      <text class="nav-arrow">‹</text>
+    </view>
+    <text class="month-title">{{currentYear}}年{{currentMonthName}}</text>
+    <view class="month-nav" bindtap="changeMonth" data-direction="next">
+      <text class="nav-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 日历 -->
+  <view class="calendar-container">
+    <!-- 星期栏 -->
+    <view class="week-header">
+      <view class="week-day" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 日期网格 -->
+    <view class="calendar-grid">
+      <view 
+        class="calendar-cell {{item.type}} {{selectedDate === item.date ? 'selected' : ''}}" 
+        wx:for="{{calendarDays}}" 
+        wx:key="date"
+        bindtap="onDateSelect"
+        bindlongpress="onDateLongPress"
+        data-date="{{item.date}}"
+      >
+        <text class="day-number" wx:if="{{item.day}}">{{item.day}}</text>
+        <view class="record-indicator" wx:if="{{item.date}}">
+          <text class="indicator-sex" wx:if="{{records[item.date] && records[item.date].hasSex}}">♥</text>
+          <text class="indicator-masturbation" wx:if="{{records[item.date] && records[item.date].hasMasturbation}}">●</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <text class="action-btn" bindtap="syncToCloud">同步到云端</text>
+    <text class="action-btn" bindtap="manageCloudRecords">管理云端记录</text>
+  </view>
+</view>

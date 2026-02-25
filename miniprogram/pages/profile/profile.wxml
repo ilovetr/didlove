@@ -1,0 +1,84 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-main" bindtap="editProfile">
+      <image class="user-avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickname || '用户'}}</text>
+        <text class="user-id">ID: {{userInfo.id || '--'}}</text>
+      </view>
+      <text class="arrow">></text>
+    </view>
+    <view class="user-stats">
+      <view class="stat-item">
+        <text class="stat-num">{{statistics.totalRecords}}</text>
+        <text class="stat-label">记录</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{statistics.totalPartners}}</text>
+        <text class="stat-label">伴侣</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{hasSubscription ? 'VIP' : '免费'}}</text>
+        <text class="stat-label">会员</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-title">功能服务</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="manageSubscription">
+        <view class="menu-icon vip-icon">👑</view>
+        <text class="menu-text">订阅管理</text>
+        <text class="menu-badge" wx:if="{{!hasSubscription}}">未开通</text>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="appLockSettings">
+        <view class="menu-icon lock-icon">🔒</view>
+        <text class="menu-text">应用锁</text>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="privacySettings">
+        <view class="menu-icon privacy-icon">🛡️</view>
+        <text class="menu-text">隐私设置</text>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="backupData">
+        <view class="menu-icon backup-icon">💾</view>
+        <text class="menu-text">数据备份</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 帮助与支持 -->
+  <view class="menu-section">
+    <view class="menu-title">帮助与支持</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="helpAndFeedback">
+        <view class="menu-icon help-icon">❓</view>
+        <text class="menu-text">帮助与反馈</text>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="aboutUs">
+        <view class="menu-icon about-icon">ℹ️</view>
+        <text class="menu-text">关于我们</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{userInfo}}">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>爱了么 v1.0.0</text>
+  </view>
+</view>

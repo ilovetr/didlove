@@ -1,0 +1,564 @@
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 导航栏 */
+.nav-bar {
+  height: 44px;
+  background-color: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+}
+
+.nav-bar-left {
+  position: absolute;
+  left: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.back-icon {
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+.nav-bar-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nav-bar-right {
+  position: absolute;
+  right: 16px;
+}
+
+.save-btn {
+  font-size: 16px;
+  color: var(--color-primary-pink);
+  font-weight: 500;
+}
+
+.save-btn.disabled {
+  color: var(--text-tertiary);
+}
+
+/* 表单容器 */
+.form-container {
+  flex: 1;
+  padding: 16px;
+}
+
+/* 表单区块 */
+.form-section {
+  background-color: var(--bg-surface);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.required {
+  color: var(--color-primary-red);
+}
+
+/* 时间选择器 */
+.picker-value {
+  font-size: 16px;
+  color: var(--text-primary);
+  padding: 12px;
+  background-color: var(--bg-primary);
+  border-radius: 8px;
+}
+
+/* 伴侣标签 */
+.partner-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.partner-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  gap: 6px;
+}
+
+.partner-tag.selected {
+  background-color: var(--color-primary-pink);
+  color: white;
+  border-color: var(--color-primary-pink);
+}
+
+.partner-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+.partner-avatar-placeholder {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-primary-blue);
+  color: white;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-tag.add-tag {
+  border-style: dashed;
+  color: var(--text-secondary);
+}
+
+/* 添加标签 */
+.add-tag {
+  font-size: 14px;
+  color: var(--color-primary-blue);
+  margin-left: 8px;
+}
+
+/* 伴侣选择器触发区域 */
+.partner-picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  min-height: 44px;
+}
+
+.partner-picker-trigger:active {
+  background-color: var(--bg-primary);
+}
+
+.selected-partners-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.selected-partner-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background-color: var(--color-primary-pink-light, #FFE4EC);
+  border-radius: 16px;
+}
+
+.selected-partner-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+.selected-partner-avatar-placeholder {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-primary-blue);
+  color: white;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selected-partner-name {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.placeholder-text {
+  font-size: 16px;
+  color: var(--text-tertiary);
+}
+
+.picker-arrow {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-left: 8px;
+}
+
+/* 伴侣选择器弹窗 */
+.picker-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.picker-content {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border-radius: 16px 16px 0 0;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.picker-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.picker-confirm {
+  font-size: 16px;
+  color: var(--color-primary-blue);
+  font-weight: 500;
+}
+
+.picker-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.picker-partner-list {
+  padding: 0 16px;
+}
+
+.picker-partner-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.picker-partner-item:last-child {
+  border-bottom: none;
+}
+
+.picker-partner-item.selected {
+  background-color: var(--color-primary-pink-light, #FFE4EC);
+  margin: 0 -16px;
+  padding: 12px 16px;
+}
+
+.picker-partner-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+.picker-partner-avatar-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-primary-blue);
+  color: white;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.picker-partner-name {
+  flex: 1;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.picker-check-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-primary-pink);
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 已选伴侣回显 */
+.selected-partners {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.selected-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.selected-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selected-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background-color: var(--bg-primary);
+  border-radius: 16px;
+}
+
+.selected-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+.selected-avatar-placeholder {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-primary-blue);
+  color: white;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selected-name {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* picker 中的已选伴侣显示 */
+.selected-partners-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selected-item-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background-color: var(--color-primary-pink-light, #FFE4EC);
+  border-radius: 16px;
+}
+
+.selected-avatar-inline {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+.selected-avatar-inline-placeholder {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-primary-blue);
+  color: white;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selected-name-inline {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* 添加伴侣按钮 */
+.add-partner-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+
+.add-partner-btn:active {
+  background-color: var(--bg-primary);
+}
+
+/* 持续时间滑块 */
+.duration-slider {
+  margin: 16px 0;
+}
+
+.duration-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* 标签列表 */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+  min-height: 32px;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tag:active {
+  opacity: 0.8;
+  transform: scale(0.95);
+}
+
+.tag.selected {
+  background-color: var(--color-primary-pink);
+  color: white;
+  border-color: var(--color-primary-pink);
+}
+
+.tag-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tag-text {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* 星级评分 */
+.star-rating {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.star {
+  font-size: 32px;
+  color: var(--color-calendar-gray);
+  cursor: pointer;
+}
+
+.star.filled {
+  color: var(--color-primary-gold);
+}
+
+.score-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* 照片列表 */
+.photo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.photo-item {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.photo-item image {
+  width: 100%;
+  height: 100%;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-primary-red);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.photo-add {
+  width: 80px;
+  height: 80px;
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.photo-add .add-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.photo-add .add-text {
+  font-size: 12px;
+}
+
+/* 底部留白 */
+.bottom-padding {
+  height: 40px;
+}

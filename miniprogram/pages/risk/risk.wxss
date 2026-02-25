@@ -1,0 +1,350 @@
+/* pages/risk/risk.wxss - 根据设计图1比1还原 */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx;
+  gap: 24rpx;
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #F6F6F6;
+  box-sizing: border-box;
+}
+
+/* 顶部操作栏 */
+.header-actions {
+  display: flex;
+  justify-content: center;
+  gap: 40rpx;
+  padding: 20rpx 0;
+  flex-shrink: 0;
+}
+
+.header-action {
+  font-size: 28rpx;
+  color: #7B68EE;
+  text-decoration: underline;
+}
+
+/* 页面内容滚动区域 */
+.content-scroll {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 未订阅状态 */
+.unsubscribed-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx;
+}
+
+.lock-icon-wrapper {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E8E8E8 0%, #D0D0D0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.lock-icon-text {
+  font-size: 60rpx;
+}
+
+.unsub-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.unsub-desc {
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 60rpx;
+}
+
+.subscribe-btn {
+  width: 80%;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: linear-gradient(135deg, #7B68EE 0%, #9B59B6 100%);
+  color: white;
+  font-size: 32rpx;
+  border-radius: 48rpx;
+  border: none;
+  font-weight: 500;
+}
+
+/* 风险页面通用样式 */
+.risk-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  gap: 24rpx;
+}
+
+/* 上半部分：状态信息 */
+.status-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 24rpx;
+  margin-top: 40rpx;
+}
+
+/* 下半部分：按钮和提示 */
+.action-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 24rpx;
+  margin-top: auto;
+  padding-bottom: 200rpx;
+}
+
+/* 主状态图标 - 带阴影效果 */
+.main-status-icon {
+  width: 150rpx;
+  height: 122rpx;
+  margin-bottom: 24rpx;
+  filter: drop-shadow(0rpx 6rpx 8.7rpx rgba(0, 0, 0, 0.25)) 
+          drop-shadow(0rpx 2rpx 1.8rpx rgba(255, 255, 255, 0.9))
+          drop-shadow(0rpx 8rpx 5.1rpx rgba(255, 255, 255, 0.68))
+          drop-shadow(0rpx -14rpx 11.15rpx rgba(255, 255, 255, 0.83))
+          drop-shadow(0rpx -20rpx 7.1rpx rgba(179, 255, 202, 0.26))
+          drop-shadow(0rpx -9rpx 9.125rpx rgba(255, 255, 255, 0.64))
+          drop-shadow(0rpx 2rpx 2.3rpx rgba(32, 255, 107, 0.07));
+}
+
+/* 状态标题 */
+.main-status-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.main-status-title.safe {
+  color: #009F30;
+}
+
+/* 请注意标题 */
+.notice-title-outside {
+  display: block;
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 16rpx;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* 注意事项内容 */
+.notice-content-outside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40rpx;
+  padding: 0 20rpx;
+}
+
+.notice-line {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* 旧的注意事项样式（保留用于其他状态） */
+.notice-box {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.notice-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.notice-content {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* 上报按钮组 */
+.report-buttons {
+  width: 680rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin: 0 auto;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+.report-btn {
+  width: 100%;
+  height: 104rpx;
+  line-height: 1.4;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  box-shadow: inset 0rpx 2rpx 4rpx rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  white-space: normal;
+  word-wrap: break-word;
+  pointer-events: auto;
+}
+
+.report-btn.suspected {
+  background: rgba(255, 178, 70, 0.45);
+  color: #874D00;
+}
+
+.report-btn.confirmed {
+  background: rgba(255, 70, 73, 0.45);
+  color: #CF1322;
+}
+
+.btn-line {
+  display: block;
+  line-height: 1.4;
+}
+
+/* 风险数量 */
+.risk-count {
+  font-size: 44rpx;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+}
+
+.risk-count.warning {
+  color: #D48806;
+}
+
+.risk-count.danger {
+  color: #CF1322;
+}
+
+/* 风险提示 */
+.risk-tip {
+  font-size: 26rpx;
+  color: #666666;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 30rpx;
+  padding: 0 20rpx;
+}
+
+/* 风险列表 */
+.risk-list {
+  width: 100%;
+  margin-bottom: 30rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+
+.risk-item {
+  background-color: #FFFBE6;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.risk-item.danger {
+  background-color: #FFF1F0;
+}
+
+.risk-date {
+  font-size: 28rpx;
+  color: #D48806;
+  margin-bottom: 8rpx;
+}
+
+.risk-item.danger .risk-date {
+  color: #CF1322;
+}
+
+.risk-source {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 风险反馈按钮 */
+.feedback-btn {
+  width: 702rpx;
+  height: 104rpx;
+  line-height: 104rpx;
+  background: linear-gradient(135deg, #7B68EE 0%, #9B59B6 100%);
+  color: white;
+  font-size: 32rpx;
+  border-radius: 48rpx;
+  border: none;
+  margin-bottom: 30rpx;
+  font-weight: 500;
+}
+
+.feedback-btn.danger {
+  background: linear-gradient(135deg, #FF4D4F 0%, #CF1322 100%);
+}
+
+/* 底部提示 */
+.bottom-tips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.tips-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.tips-text {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.learn-more {
+  font-size: 26rpx;
+  color: #7B68EE;
+  text-decoration: underline;
+}
+
+/* 底部留白 */
+.bottom-space {
+  height: 180rpx;
+}

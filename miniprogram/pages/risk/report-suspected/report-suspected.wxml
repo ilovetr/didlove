@@ -1,0 +1,60 @@
+<view class="container">
+  <!-- 疑似症状 -->
+  <view class="form-section">
+    <text class="section-title">疑似症状 *</text>
+    <view class="symptom-tags">
+      <view class="tag {{selectedSymptoms.includes(item) ? 'active' : ''}}" 
+            wx:for="{{symptoms}}" 
+            wx:key="index"
+            bindtap="selectSymptom"
+            data-item="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 症状描述 -->
+  <view class="form-section">
+    <text class="section-title">症状描述 *</text>
+    <textarea class="desc-input" 
+              placeholder="请描述您的症状..." 
+              value="{{description}}"
+              bindinput="onDescInput"/>
+  </view>
+
+  <!-- 疑似感染性行为 -->
+  <view class="form-section">
+    <text class="section-title">疑似感染性行为 *</text>
+    <view class="record-selector" bindtap="selectRecords">
+      <text wx:if="{{selectedRecords.length === 0}}" class="placeholder">选择做爱记录</text>
+      <view wx:else class="selected-list">
+        <view class="selected-item" wx:for="{{selectedRecords}}" wx:key="index">
+          {{item.date}} 做爱
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 是否就医 -->
+  <view class="form-section">
+    <text class="section-title">是否就医 *</text>
+    <view class="radio-group">
+      <view class="radio-item {{hasVisited === true ? 'active' : ''}}" bindtap="selectVisit" data-value="true">
+        <view class="radio-circle {{hasVisited === true ? 'active' : ''}}"></view>
+        <text>是</text>
+      </view>
+      <view class="radio-item {{hasVisited === false ? 'active' : ''}}" bindtap="selectVisit" data-value="false">
+        <view class="radio-circle {{hasVisited === false ? 'active' : ''}}"></view>
+        <text>否</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 确认上报按钮 -->
+  <view class="submit-section">
+    <view class="submit-btn {{canSubmit ? 'active' : ''}}" bindtap="submitReport">
+      确认上报
+    </view>
+    <text class="submit-tip">上报数据将在本地匿名加密后上传，请确认上报信息真实准确</text>
+  </view>
+</view>

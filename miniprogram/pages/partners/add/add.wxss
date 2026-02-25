@@ -1,0 +1,169 @@
+/* 页面容器 */
+.container {
+  min-height: 100vh;
+  background: #F8F9FA;
+  padding-bottom: 100px;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+  height: 44px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+.nav-bar-left {
+  position: absolute;
+  left: 16px;
+}
+
+.back-icon {
+  font-size: 20px;
+  color: #2C3E50;
+}
+
+.nav-bar-title {
+  flex: 1;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2C3E50;
+}
+
+/* 表单区域 */
+.form-section {
+  padding: 16px;
+}
+
+.form-item {
+  margin-bottom: 24px;
+}
+
+.item-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2C3E50;
+  margin-bottom: 12px;
+}
+
+.required {
+  color: #E74C3C;
+}
+
+/* 输入框 */
+.form-input {
+  background: #FFFFFF;
+  border: 1px solid #E1E4E8;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  color: #2C3E50;
+}
+
+/* 性别选项 */
+.gender-options {
+  display: flex;
+  gap: 12px;
+}
+
+.gender-option {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid #E1E4E8;
+  border-radius: 16px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gender-option.selected {
+  background: #FF6B81;
+  border-color: #FF6B81;
+}
+
+.gender-option.selected .gender-icon,
+.gender-option.selected .gender-text {
+  color: #FFFFFF;
+}
+
+.gender-icon {
+  font-size: 18px;
+}
+
+.gender-text {
+  font-size: 16px;
+  color: #2C3E50;
+}
+
+/* 头像上传 */
+.avatar-upload {
+  width: 120px;
+  height: 120px;
+  background: #FFFFFF;
+  border: 1px solid #E1E4E8;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar-icon {
+  font-size: 32px;
+}
+
+.avatar-text {
+  font-size: 14px;
+  color: #7F8C8D;
+}
+
+.avatar-preview {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+/* 社交信息提示 */
+.social-tips {
+  font-size: 14px;
+  color: #7F8C8D;
+  line-height: 20px;
+}
+
+/* 保存按钮区域 */
+.save-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: #FFFFFF;
+  border-top: 1px solid #E1E4E8;
+}
+
+.save-btn {
+  width: 100%;
+  height: 44px;
+  background: #FF6B81;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 12px;
+  border: none;
+}
+
+.save-btn.disabled {
+  background: #CCCCCC;
+}

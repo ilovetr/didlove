@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱了么小程序预览 - 设计规范版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* 色彩系统 - 按照设计规范 */
+        :root {
+            --color-primary-pink: #FF6B81;
+            --color-primary-blue: #5DADE2;
+            --color-primary-green: #52BE80;
+            --color-primary-red: #E74C3C;
+            --color-primary-gold: #FFD700;
+            --color-text-primary: #2C3E50;
+            --color-text-secondary: #7F8C8D;
+            --color-text-tertiary: #95A5A6;
+            --color-background: #F8F9FA;
+            --color-surface: #FFFFFF;
+            --color-border: #E1E4E8;
+            --color-calendar-gray: #D5DBDB;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: var(--color-background);
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 状态栏 */
+        .status-bar {
+            height: 44px;
+            background: var(--color-surface);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            color: var(--color-text-primary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* 导航栏 */
+        .nav-bar {
+            height: 44px;
+            background: var(--color-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .nav-bar-left {
+            position: absolute;
+            left: 16px;
+            cursor: pointer;
+        }
+
+        .nav-bar-right {
+            position: absolute;
+            right: 16px;
+            cursor: pointer;
+        }
+
+        .nav-bar-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .setting-icon {
+            font-size: 20px;
+            color: var(--color-text-secondary);
+        }
+
+        /* 内容区域 */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            background: var(--color-background);
+        }
+
+        /* 7天日期展示 */
+        .week-calendar {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 8px 0;
+        }
+
+        .week-header {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 8px;
+        }
+
+        .week-day {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            width: 40px;
+            text-align: center;
+        }
+
+        .dates-row {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .date-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 40px;
+            padding: 4px 0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .date-item.selected {
+            background: var(--color-primary-pink);
+        }
+
+        .date-item.selected .date-num {
+            color: white;
+        }
+
+        .date-num {
+            font-size: 16px;
+            color: var(--color-text-primary);
+            margin-bottom: 4px;
+        }
+
+        .date-status {
+            font-size: 12px;
+        }
+
+        .date-status.no-record {
+            color: var(--color-calendar-gray);
+        }
+
+        .date-status.sex-record {
+            color: var(--color-primary-pink);
+        }
+
+        .date-status.masturbation-record {
+            color: var(--color-primary-blue);
+        }
+
+        /* 快速操作栏 */
+        .quick-action-bar {
+            height: 60px;
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 8px;
+        }
+
+        .action-btn {
+            flex: 1;
+            height: 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-sex {
+            background: var(--color-primary-pink);
+        }
+
+        .btn-masturbation {
+            background: var(--color-primary-blue);
+        }
+
+        .btn-timer {
+            background: var(--color-text-secondary);
+        }
+
+        /* 记录展示区 */
+        .records-area {
+            padding: 16px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin-bottom: 16px;
+        }
+
+        /* 记录卡片 */
+        .record-card {
+            background: var(--color-surface);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .card-sex {
+            border-left: 4px solid var(--color-primary-pink);
+        }
+
+        .card-masturbation {
+            border-left: 4px solid var(--color-primary-blue);
+        }
+
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .record-type {
+            font-size: 14px;
+            color: white;
+            background: var(--color-primary-pink);
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+
+        .card-masturbation .record-type {
+            background: var(--color-primary-blue);
+        }
+
+        .record-time {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        .record-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            width: 80px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: var(--color-text-primary);
+            flex: 1;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 4px;
+        }
+
+        .star {
+            font-size: 20px;
+            color: var(--color-calendar-gray);
+        }
+
+        .star.filled {
+            color: var(--color-primary-gold);
+        }
+
+        /* 空状态 */
+        .empty-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 0;
+        }
+
+        .empty-text {
+            font-size: 16px;
+            color: var(--color-text-secondary);
+        }
+
+        /* 底部TabBar */
+        .tab-bar {
+            height: 83px;
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            padding-bottom: 20px;
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+        }
+
+        .tab-item.active {
+            color: var(--color-primary-pink);
+        }
+
+        .tab-icon-wrap {
+            position: relative;
+        }
+
+        .tab-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .tab-text {
+            font-size: 10px;
+        }
+
+        .tab-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 8px;
+            height: 8px;
+            background: var(--color-primary-red);
+            border-radius: 50%;
+        }
+
+        /* 页面切换 */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 5G 🔋</span>
+        </div>
+        
+        <!-- 导航栏 -->
+        <div class="nav-bar">
+            <div class="nav-bar-left">
+                <span class="setting-icon">⚙️</span>
+            </div>
+            <span class="nav-bar-title">爱了么</span>
+        </div>
+        
+        <div class="content">
+            <!-- 首页 -->
+            <div class="page active" id="page-index">
+                <!-- 7天日期展示 -->
+                <div class="week-calendar">
+                    <div class="week-header">
+                        <span class="week-day">一</span>
+                        <span class="week-day">二</span>
+                        <span class="week-day">三</span>
+                        <span class="week-day">四</span>
+                        <span class="week-day">五</span>
+                        <span class="week-day">六</span>
+                        <span class="week-day">日</span>
+                    </div>
+                    <div class="dates-row">
+                        <div class="date-item" onclick="selectDate(this, '27')">
+                            <span class="date-num">27</span>
+                            <span class="date-status no-record">○</span>
+                        </div>
+                        <div class="date-item" onclick="selectDate(this, '28')">
+                            <span class="date-num">28</span>
+                            <span class="date-status no-record">○</span>
+                        </div>
+                        <div class="date-item selected" onclick="selectDate(this, '29')">
+                            <span class="date-num">29</span>
+                            <span class="date-status sex-record">♥</span>
+                        </div>
+                        <div class="date-item" onclick="selectDate(this, '30')">
+                            <span class="date-num">30</span>
+                            <span class="date-status masturbation-record">●</span>
+                        </div>
+                        <div class="date-item" onclick="selectDate(this, '31')">
+                            <span class="date-num">31</span>
+                            <span class="date-status no-record">○</span>
+                        </div>
+                        <div class="date-item" onclick="selectDate(this, '1')">
+                            <span class="date-num">1</span>
+                            <span class="date-status no-record">○</span>
+                        </div>
+                        <div class="date-item" onclick="selectDate(this, '2')">
+                            <span class="date-num">2</span>
+                            <span class="date-status no-record">○</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 快速操作栏 -->
+                <div class="quick-action-bar">
+                    <button class="action-btn btn-sex">做爱</button>
+                    <button class="action-btn btn-masturbation">自慰</button>
+                    <button class="action-btn btn-timer">计时</button>
+                </div>
+
+                <!-- 记录展示区 -->
+                <div class="records-area">
+                    <div class="section-title">当天记录</div>
+                    
+                    <!-- 做爱记录卡片 -->
+                    <div class="record-card card-sex">
+                        <div class="record-header">
+                            <span class="record-type">做爱记录</span>
+                            <span class="record-time">今天 22:00</span>
+                        </div>
+                        <div class="record-info">
+                            <div class="info-row">
+                                <span class="info-label">持续时长</span>
+                                <span class="info-value">30分钟</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">伴侣</span>
+                                <span class="info-value">老婆</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">质量评分</span>
+                                <div class="star-rating">
+                                    <span class="star filled">★</span>
+                                    <span class="star filled">★</span>
+                                    <span class="star filled">★</span>
+                                    <span class="star filled">★</span>
+                                    <span class="star filled">★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部TabBar -->
+        <div class="tab-bar">
+            <div class="tab-item active">
+                <span class="tab-icon">🏠</span>
+                <span class="tab-text">首页</span>
+            </div>
+            <div class="tab-item">
+                <span class="tab-icon">📅</span>
+                <span class="tab-text">日历</span>
+            </div>
+            <div class="tab-item">
+                <div class="tab-icon-wrap">
+                    <span class="tab-icon">🛡️</span>
+                    <span class="tab-badge"></span>
+                </div>
+                <span class="tab-text">风险</span>
+            </div>
+            <div class="tab-item">
+                <span class="tab-icon">⚙️</span>
+                <span class="tab-text">设置</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 当前选中的日期
+        let selectedDate = '29';
+        
+        // 日期选择功能
+        function selectDate(element, date) {
+            // 移除所有选中状态
+            document.querySelectorAll('.date-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            // 添加选中状态
+            element.classList.add('selected');
+            selectedDate = date;
+            
+            // 添加点击动画效果
+            element.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 100);
+            
+            console.log('选中日期:', date);
+            
+            // 模拟加载该日期的记录
+            loadRecordsForDate(date);
+        }
+        
+        // 加载指定日期的记录
+        function loadRecordsForDate(date) {
+            const recordsArea = document.querySelector('.records-area');
+            const sexRecord = recordsArea.querySelector('.card-sex');
+            
+            // 模拟不同日期显示不同记录
+            if (date === '29') {
+                sexRecord.style.display = 'block';
+            } else if (date === '30') {
+                // 显示自慰记录，隐藏做爱记录
+                sexRecord.style.display = 'none';
+                // 可以在这里动态添加自慰记录卡片
+            } else {
+                sexRecord.style.display = 'none';
+            }
+        }
+        
+        // 按钮点击效果
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // 按压动画
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+                
+                // 获取按钮类型
+                const btnText = this.textContent.trim();
+                console.log('点击按钮:', btnText);
+                
+                // 显示提示
+                showToast('功能开发中: ' + btnText);
+            });
+        });
+        
+        // TabBar切换
+        document.querySelectorAll('.tab-item').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有active状态
+                document.querySelectorAll('.tab-item').forEach(t => {
+                    t.classList.remove('active');
+                });
+                // 添加active状态
+                this.classList.add('active');
+                
+                // 缩放动画
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+                
+                const tabText = this.querySelector('.tab-text').textContent;
+                console.log('切换到:', tabText);
+            });
+        });
+        
+        // 设置按钮点击
+        document.querySelector('.nav-bar-left').addEventListener('click', function() {
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 100);
+            showToast('进入设置页面');
+        });
+        
+        // 记录卡片点击
+        document.querySelectorAll('.record-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+                showToast('查看记录详情');
+            });
+            
+            // 长按功能
+            let pressTimer;
+            card.addEventListener('mousedown', function() {
+                pressTimer = setTimeout(() => {
+                    showActionSheet();
+                }, 500);
+            });
+            card.addEventListener('mouseup', function() {
+                clearTimeout(pressTimer);
+            });
+            card.addEventListener('mouseleave', function() {
+                clearTimeout(pressTimer);
+            });
+            
+            // 触摸设备支持
+            card.addEventListener('touchstart', function() {
+                pressTimer = setTimeout(() => {
+                    showActionSheet();
+                }, 500);
+            });
+            card.addEventListener('touchend', function() {
+                clearTimeout(pressTimer);
+            });
+        });
+        
+        // 显示操作菜单
+        function showActionSheet() {
+            const action = confirm('选择操作:\n确定: 编辑\n取消: 删除');
+            if (action) {
+                showToast('编辑记录');
+            } else {
+                showToast('删除记录');
+            }
+        }
+        
+        // Toast提示函数
+        function showToast(message) {
+            // 移除已有的toast
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+            
+            // 创建toast元素
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(0, 0, 0, 0.8);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                font-size: 14px;
+                z-index: 9999;
+                animation: fadeIn 0.3s ease;
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // 2秒后移除
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 2000);
+        }
+        
+        // 添加动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+                to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                to { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            }
+            .date-item, .action-btn, .tab-item, .nav-bar-left, .record-card {
+                transition: transform 0.1s ease;
+                cursor: pointer;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        console.log('预览页面交互功能已加载');
+    </script>
+</body>
+</html>

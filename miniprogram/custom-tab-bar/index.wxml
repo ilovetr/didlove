@@ -1,0 +1,67 @@
+<view class="tab-bar">
+  <view class="tab-bar-bg">
+    <!-- 添加按钮 -->
+    <view class="menu-left" bindtap="toggleAddMenu">
+      <view class="add-btn-wrapper">
+        <view class="add-btn-inner">
+          <text class="add-icon {{showAddMenu ? 'active' : ''}}">+</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 导航按钮组 -->
+    <view class="menu-right">
+      <view class="nav-btn {{selected === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">
+        <image class="nav-icon" src="{{selected === 0 ? '/assets/icons/tab-home.svg' : '/assets/icons/tab-home-un.svg'}}" mode="aspectFit"/>
+        <text class="nav-text">首页</text>
+      </view>
+      <view class="nav-btn {{selected === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">
+        <image class="nav-icon" src="{{selected === 1 ? '/assets/icons/tab-risk.svg' : '/assets/icons/tab-risk-un.svg'}}" mode="aspectFit"/>
+        <text class="nav-text">风险</text>
+      </view>
+      <view class="nav-btn {{selected === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">
+        <image class="nav-icon" src="{{selected === 2 ? '/assets/icons/icon-friend.svg' : '/assets/icons/icon-friend-un.svg'}}" mode="aspectFit"/>
+        <text class="nav-text">好友</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加菜单弹窗遮罩 -->
+  <view class="add-menu-overlay" wx:if="{{showAddMenu}}" bindtap="hideAddMenu">
+    <view class="add-menu-popup" catchtap="preventBubble">
+      <view class="add-menu">
+        <view class="add-menu-item" bindtap="openTimer">
+          <view class="menu-icon-wrapper timer">
+            <image class="menu-item-icon" src="/assets/icons/icon-duration.svg" mode="aspectFit"/>
+          </view>
+          <text class="menu-item-text">计时</text>
+        </view>
+        <view class="add-menu-item" bindtap="addPeriodRecord">
+          <view class="menu-icon-wrapper period">
+            <image class="menu-item-icon" src="/assets/icons/icon-period.svg" mode="aspectFit"/>
+          </view>
+          <text class="menu-item-text">经期</text>
+        </view>
+        <view class="add-menu-item" bindtap="addMasturbationRecord">
+          <view class="menu-icon-wrapper masturbation">
+            <image class="menu-item-icon" src="/assets/icons/icon-masturbation.svg" mode="aspectFit"/>
+          </view>
+          <text class="menu-item-text">自慰</text>
+        </view>
+        <view class="add-menu-item" bindtap="addSexRecord">
+          <view class="menu-icon-wrapper sex">
+            <image class="menu-item-icon" src="/assets/icons/icon-sex.svg" mode="aspectFit"/>
+          </view>
+          <text class="menu-item-text">爱爱</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 计时器弹窗 -->
+  <view class="timer-popup" wx:if="{{showTimer}}" bindtap="hideTimer">
+    <view class="timer-container" catchtap="preventBubble">
+      <timer visible="{{showTimer}}" bind:close="onTimerClose" bind:selectType="onTimerSelectType"/>
+    </view>
+  </view>
+</view>

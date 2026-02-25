@@ -1,0 +1,98 @@
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="header">
+    <view class="partner-info" bindtap="goToPartnerManage">
+      <image class="partner-avatar" src="{{partnerAvatar || '/assets/icons/icon-partner.svg'}}" mode="aspectFill"/>
+      <text class="partner-name">{{partnerName || '卢卡'}}</text>
+    </view>
+    <view class="header-actions">
+      <view class="cloud-sync" bindtap="syncToCloud">
+        <image class="cloud-icon" src="/assets/icons/icon-cloud.svg" mode="aspectFit"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 月份选择器和视图切换 -->
+  <view class="month-header">
+    <picker mode="date" fields="month" value="{{currentDate}}" bindchange="onMonthChange">
+      <view class="month-selector">
+        <text class="month-text">{{currentYear}}.{{currentMonth < 10 ? '0' + currentMonth : currentMonth}}</text>
+        <text class="dropdown-icon">▼</text>
+      </view>
+    </picker>
+    <view class="view-switcher">
+      <view class="view-btn {{viewMode === 'calendar' ? 'active' : ''}}" bindtap="switchView" data-mode="calendar">
+        <image class="view-icon" src="/assets/icons/{{viewMode === 'calendar' ? 'icon-calendar-active.svg' : 'icon-calendar.svg'}}" mode="aspectFit"/>
+      </view>
+      <view class="view-btn {{viewMode === 'list' ? 'active' : ''}}" bindtap="switchView" data-mode="list">
+        <image class="view-icon" src="/assets/icons/{{viewMode === 'list' ? 'icon-list-active.svg' : 'icon-list.svg'}}" mode="aspectFit"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日历视图 -->
+  <view class="calendar-view" wx:if="{{viewMode === 'calendar'}}">
+    <!-- 星期标题 -->
+    <view class="week-header">
+      <text class="week-day" wx:for="{{weekDays}}" wx:key="index">{{item}}</text>
+    </view>
+
+    <!-- 日期网格 -->
+    <view class="calendar-grid">
+      <view class="date-cell {{item.isCurrentMonth ? '' : 'other-month'}} {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}}" 
+            wx:for="{{calendarDays}}" 
+            wx:key="index"
+            bindtap="selectDate"
+            data-date="{{item.fullDate}}">
+        <text class="date-num">{{item.date}}</text>
+        <view class="date-marks" wx:if="{{item.hasRecord}}">
+          <image class="mark-icon" wx:if="{{item.hasSex && item.hasMasturbation}}" src="/assets/icons/icon-both.svg" mode="aspectFit"/>
+          <image class="mark-icon" wx:elif="{{item.hasSex}}" src="/assets/icons/icon-sex-simple.svg" mode="aspectFit"/>
+          <image class="mark-icon" wx:elif="{{item.hasMasturbation}}" src="/assets/icons/icon-masturbation.svg" mode="aspectFit"/>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 列表视图 -->
+  <view class="list-view" wx:if="{{viewMode === 'list'}}">
+    <view class="record-item" wx:for="{{records}}" wx:key="id" bindtap="viewRecordDetail" data-id="{{item.id}}" data-type="{{item.type}}">
+      <view class="record-date">{{item.date}}</view>
+      <view class="record-type">
+        <text class="type-icon">{{item.type === 'sex' ? '❤️' : '✋'}}</text>
+        <text class="type-text">{{item.type === 'sex' ? '爱爱' : '自慰'}}</text>
+      </view>
+      <view class="record-info">
+        <text wx:if="{{item.duration}}">{{item.duration}}分钟</text>
+        <text wx:if="{{item.score}}">{{item.score}}分</text>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{records.length === 0}}">
+      <text>本月暂无记录</text>
+    </view>
+  </view>
+
+  <!-- 月统计卡片 -->
+  <view class="month-stats">
+    <view class="stat-item">
+      <text class="stat-label">爱爱</text>
+      <view class="stat-value">
+        <text class="stat-num sex">{{sexCount}}</text>
+        <text class="stat-unit">次</text>
+      </view>
+      <text class="stat-days">{{sexDays}}天</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-label">自慰</text>
+      <view class="stat-value">
+        <text class="stat-num masturbation">{{masturbationCount}}</text>
+        <text class="stat-unit">次</text>
+      </view>
+      <text class="stat-days">{{masturbationDays}}天</text>
+    </view>
+  </view>
+
+  <!-- 底部留白，为tabBar留出空间 -->
+  <view class="bottom-space"></view>
+</view>

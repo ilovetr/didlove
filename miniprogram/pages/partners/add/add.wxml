@@ -1,0 +1,76 @@
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-bar-left" bindtap="onBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-bar-title">添加伴侣</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-section">
+    <!-- 名称 -->
+    <view class="form-item">
+      <view class="item-title">名称 <text class="required">*</text></view>
+      <input class="form-input" placeholder="请输入伴侣名称" value="{{name}}" bindinput="onNameInput"/>
+    </view>
+
+    <!-- 性别 -->
+    <view class="form-item">
+      <view class="item-title">性别 <text class="required">*</text></view>
+      <view class="gender-options">
+        <view class="gender-option {{gender === 'male' ? 'selected' : ''}}" bindtap="onGenderSelect" data-gender="male">
+          <text class="gender-icon">♂</text>
+          <text class="gender-text">男</text>
+        </view>
+        <view class="gender-option {{gender === 'female' ? 'selected' : ''}}" bindtap="onGenderSelect" data-gender="female">
+          <text class="gender-icon">♀</text>
+          <text class="gender-text">女</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 头像 -->
+    <view class="form-item">
+      <view class="item-title">头像</view>
+      <view class="avatar-upload" bindtap="onAvatarSelect">
+        <image wx:if="{{avatar}}" class="avatar-preview" src="{{avatar}}" mode="aspectFill"></image>
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-icon">📷</text>
+          <text class="avatar-text">点击上传头像</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 社交信息 -->
+    <view class="form-item">
+      <view class="item-title">社交信息</view>
+      <view class="social-tips">用于社交链暴露风险检测和通知，越详细越准确</view>
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <view class="item-title">手机号</view>
+      <input class="form-input" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" type="number"/>
+    </view>
+
+    <!-- 微信号 -->
+    <view class="form-item">
+      <view class="item-title">微信号</view>
+      <input class="form-input" placeholder="请输入微信号" value="{{wechatId}}" bindinput="onWechatInput"/>
+    </view>
+
+    <!-- 微博号 -->
+    <view class="form-item">
+      <view class="item-title">微博号</view>
+      <input class="form-input" placeholder="请输入微博号" value="{{weiboId}}" bindinput="onWeiboInput"/>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-section">
+    <button class="save-btn {{isSubmitting ? 'disabled' : ''}}" bindtap="onSave" disabled="{{isSubmitting}}">
+      {{isSubmitting ? '保存中...' : '保存'}}
+    </button>
+  </view>
+</view>

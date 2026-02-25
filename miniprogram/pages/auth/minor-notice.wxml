@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="content">
+    <view class="warning-icon">⚠️</view>
+
+    <view class="notice-text">
+      <text class="notice-title">不建议未成年</text>
+      <text class="notice-title">性行为</text>
+    </view>
+
+    <view class="notice-desc">
+      <text class="desc-text">此应用不支持</text>
+      <text class="desc-text">未成年人使用</text>
+    </view>
+
+    <button class="close-btn" bindtap="onCloseApp">关闭应用</button>
+  </view>
+</view>

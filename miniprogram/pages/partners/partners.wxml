@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 添加按钮 -->
+  <view class="add-section">
+    <view class="add-btn" bindtap="addPartner">
+      <text class="add-icon">+</text>
+      <text class="add-text">添加伴侣</text>
+    </view>
+  </view>
+
+  <!-- 伴侣列表 -->
+  <view class="partners-section">
+    <view class="section-header">
+      <text class="section-title">我的伴侣</text>
+      <text class="partner-count">共 {{partners.length}} 位</text>
+    </view>
+
+    <view class="partner-list" wx:if="{{partners.length > 0}}">
+      <view class="partner-item" wx:for="{{partners}}" wx:key="id">
+        <view class="partner-main" bindtap="viewPartner" data-id="{{item.id}}">
+          <image class="partner-avatar" src="{{item.avatar || '/images/default-partner.png'}}" mode="aspectFill"></image>
+          <view class="partner-info">
+            <view class="partner-header">
+              <text class="partner-name">{{item.name}}</text>
+              <text class="partner-gender">{{item.gender === 'male' ? '♂' : '♀'}}</text>
+            </view>
+            <view class="partner-contact" wx:if="{{item.phone || item.wechat_id}}">
+              <text wx:if="{{item.phone}}" class="contact-item">📱 {{item.phone}}</text>
+              <text wx:if="{{item.wechat_id}}" class="contact-item">💬 {{item.wechat_id}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="partner-actions">
+          <text class="action-btn edit" bindtap="editPartner" data-id="{{item.id}}">编辑</text>
+          <text class="action-btn delete" bindtap="deletePartner" data-id="{{item.id}}" data-name="{{item.name}}">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!isLoading && partners.length === 0}}" class="empty-state">
+      <text class="empty-icon">👤</text>
+      <text class="empty-text">还没有伴侣</text>
+      <text class="empty-subtext">点击上方按钮添加第一位伴侣</text>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips-section">
+    <text class="tips-text">💡 提示：删除伴侣前请确保没有关联的记录，否则无法删除</text>
+  </view>
+</view>

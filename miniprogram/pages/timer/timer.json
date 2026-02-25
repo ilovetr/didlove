@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "timer": "/components/timer/timer"
+  },
+  "navigationBarTitleText": "计时器"
+}

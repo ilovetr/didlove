@@ -1,0 +1,205 @@
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 导航栏 */
+.nav-bar {
+  height: 44px;
+  background-color: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+}
+
+.nav-bar-left {
+  position: absolute;
+  left: 16px;
+}
+
+.back-icon {
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+.nav-bar-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nav-bar-right {
+  position: absolute;
+  right: 16px;
+}
+
+.edit-btn {
+  font-size: 16px;
+  color: var(--color-primary-blue);
+  font-weight: 500;
+}
+
+/* 加载中 */
+.loading-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-text {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+/* 内容区域 */
+.content {
+  flex: 1;
+  padding: 16px;
+}
+
+/* 日期展示 */
+.date-section {
+  background-color: var(--bg-surface);
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 12px;
+  border-radius: 12px 12px 0 0;
+}
+
+.date-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.week-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* 记录信息 */
+.info-section {
+  background-color: var(--bg-surface);
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.type-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.tag-sex {
+  background-color: var(--color-primary-pink);
+}
+
+.tag-masturbation {
+  background-color: var(--color-primary-blue);
+}
+
+/* 信息列表 */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 16px;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+/* 星级评分 */
+.star-rating {
+  display: flex;
+  gap: 4px;
+}
+
+.star {
+  font-size: 20px;
+  color: var(--color-calendar-gray);
+}
+
+.star.filled {
+  color: var(--color-primary-gold);
+}
+
+/* 照片区域 */
+.photo-section {
+  background-color: var(--bg-surface);
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.photo-list {
+  white-space: nowrap;
+}
+
+.photo-item {
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+/* 删除按钮 */
+.delete-section {
+  padding: 16px;
+}
+
+.delete-btn {
+  width: 100%;
+  height: 44px;
+  background-color: var(--color-primary-red);
+  color: white;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+}
+
+.delete-btn::after {
+  border: none;
+}
+
+/* 底部留白 */
+.bottom-padding {
+  height: 40px;
+}

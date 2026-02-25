@@ -1,0 +1,190 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 添加按钮 */
+.add-section {
+  margin-bottom: 30rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #E1E4E8;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  height: 56px;
+}
+
+.add-btn:active {
+  opacity: 0.7;
+}
+
+.add-icon {
+  font-size: 32rpx;
+  color: #5DADE2;
+  margin-right: 12rpx;
+  font-weight: 300;
+}
+
+.add-text {
+  font-size: 32rpx;
+  color: #5DADE2;
+  font-weight: 400;
+}
+
+/* 伴侣区域 */
+.partners-section {
+  background: var(--card-background);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.partner-count {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+/* 伴侣列表 */
+.partner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.partner-item {
+  background: var(--background-color);
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.partner-main {
+  display: flex;
+  padding: 20rpx;
+}
+
+.partner-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  border: 4rpx solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.partner-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.partner-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.partner-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-right: 12rpx;
+}
+
+.partner-gender {
+  font-size: 28rpx;
+  color: var(--primary-color);
+}
+
+.partner-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.contact-item {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.03);
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.partner-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 20rpx 20rpx;
+  border-top: 1rpx solid var(--border-color);
+  margin-top: 10rpx;
+}
+
+.action-btn {
+  font-size: 26rpx;
+  padding: 16rpx 30rpx;
+  margin-left: 20rpx;
+}
+
+.action-btn.edit {
+  color: var(--primary-color);
+}
+
+.action-btn.delete {
+  color: var(--error-color);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.empty-subtext {
+  font-size: 26rpx;
+  color: var(--text-tertiary);
+}
+
+/* 提示信息 */
+.tips-section {
+  background: rgba(255, 193, 7, 0.1);
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  border-left: 6rpx solid #FFC107;
+}
+
+.tips-text {
+  font-size: 24rpx;
+  color: #F57C00;
+  line-height: 1.6;
+}

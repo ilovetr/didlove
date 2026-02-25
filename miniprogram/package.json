@@ -1,0 +1,20 @@
+{
+  "name": "ailiaome-miniprogram",
+  "version": "1.0.0",
+  "description": "爱了么小程序",
+  "main": "app.js",
+  "scripts": {
+    "preview": "miniprogram-ci preview",
+    "upload": "miniprogram-ci upload"
+  },
+  "keywords": [
+    "微信小程序",
+    "miniprogram"
+  ],
+  "author": "爱了么团队",
+  "license": "MIT",
+  "devDependencies": {
+    "miniprogram-ci": "^1.9.0"
+  },
+  "dependencies": {}
+}
